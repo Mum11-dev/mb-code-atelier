@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MB Code Atelier | Frontend Developer</title>
+  <meta name="description" content="MB Code Atelier — professional frontend development, modern websites, responsive design, and clean optimized code." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #070707;
+      --bg-soft: #101010;
+      --card: rgba(255, 255, 255, 0.055);
+      --card-strong: rgba(255, 255, 255, 0.09);
+      --text: #f4f0e8;
+      --muted: #b8b2a7;
+      --muted-2: #7f776b;
+      --gold: #d8ad5b;
+      --gold-light: #f3d58a;
+      --line: rgba(216, 173, 91, 0.28);
+      --white-line: rgba(255, 255, 255, 0.12);
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(216, 173, 91, 0.12), transparent 28%),
+        radial-gradient(circle at 85% 8%, rgba(255, 255, 255, 0.08), transparent 22%),
+        radial-gradient(circle at 80% 85%, rgba(216, 173, 91, 0.09), transparent 25%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: radial-gradient(circle at center, black, transparent 75%);
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.035) 45%, transparent 55%);
+      transform: translateX(-100%);
+      animation: softShine 9s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes softShine {
+      0%, 70% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1160px, calc(100% - 36px));
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 18px;
+      border: 1px solid var(--white-line);
+      background: rgba(7, 7, 7, 0.72);
+      backdrop-filter: blur(18px);
+      border-radius: 999px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f7dc91, #a8762d 48%, #f5d684);
+      color: #111;
+      font-family: "Cinzel", serif;
+      font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 8px 30px rgba(216,173,91,0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-cta {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #111;
+      font-weight: 800;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: 0.25s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(216,173,91,0.22);
+    }
+
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 150px 0 90px;
+      position: relative;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      right: -100px;
+      top: 120px;
+      background: radial-gradient(circle, rgba(216,173,91,0.16), transparent 68%);
+    }
+
+    .hero::after {
+      width: 420px;
+      height: 420px;
+      left: -170px;
+      bottom: 30px;
+      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 65%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 44px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    h1 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(3.2rem, 8vw, 7.9rem);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      margin-bottom: 24px;
+    }
+
+    .gold-text {
+      background: linear-gradient(120deg, #fff0bd, #c7953e 45%, #f8dd91 70%, #9e6b26);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 18px 50px rgba(216,173,91,0.12);
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.85;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 46px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #111;
+      box-shadow: 0 20px 50px rgba(216,173,91,0.18);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--white-line);
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 680px;
+    }
+
+    .stat {
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--white-line);
+      border-radius: 22px;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Cinzel", serif;
+      color: var(--gold-light);
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 610px;
+      border: 1px solid var(--white-line);
+      border-radius: 38px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.1), transparent 28%),
+        radial-gradient(circle at 50% 10%, rgba(216,173,91,0.2), transparent 35%),
+        rgba(255,255,255,0.035);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(216,173,91,0.2);
+      border-radius: 50%;
+      animation: rotate 18s linear infinite;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(216,173,91,0.14);
+      border-radius: 30px;
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .logo-showcase {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .logo-large {
+      font-family: "Cinzel", serif;
+      font-size: clamp(7rem, 12vw, 12rem);
+      line-height: 0.8;
+      font-weight: 700;
+      letter-spacing: -0.16em;
+      margin-right: 0.16em;
+    }
+
+    .atelier {
+      margin-top: 28px;
+      letter-spacing: 0.56em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-family: "Cinzel", serif;
+      font-size: 1.15rem;
+    }
+
+    .showcase-line {
+      width: 220px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 24px auto;
+    }
+
+    .showcase-role {
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--text);
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    .showcase-sub {
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      line-height: 1.9;
+    }
+
+    .section {
+      padding: 110px 0;
+      position: relative;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 46px;
+    }
+
+    .section-label {
+      color: var(--gold-light);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(2.3rem, 5vw, 4.6rem);
+      line-height: 1.02;
+      margin-bottom: 18px;
+      letter-spacing: -0.04em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1.02rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      min-height: 260px;
+      padding: 26px;
+      border: 1px solid var(--white-line);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.025));
+      transition: 0.28s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(216,173,91,0.16), transparent 40%);
+      opacity: 0;
+      transition: 0.28s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(216,173,91,0.38);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(216,173,91,0.12);
+      border: 1px solid var(--line);
+      color: var(--gold-light);
+      font-size: 1.55rem;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card h3,
+    .project-card h3,
+    .process-card h3 {
+      position: relative;
+      z-index: 1;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .service-card p,
+    .project-card p,
+    .process-card p {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.95rem;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .about-panel {
+      border: 1px solid var(--white-line);
+      border-radius: 34px;
+      padding: 36px;
+      background:
+        linear-gradient(145deg, rgba(216,173,91,0.12), transparent 35%),
+        rgba(255,255,255,0.045);
+      box-shadow: var(--shadow);
+    }
+
+    .about-panel .mini-logo {
+      font-family: "Cinzel", serif;
+      font-size: 5rem;
+      line-height: 0.8;
+      letter-spacing: -0.16em;
+      margin-right: 0.16em;
+      margin-bottom: 20px;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .about-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--white-line);
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .check {
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(216,173,91,0.14);
+      color: var(--gold-light);
+      border: 1px solid var(--line);
+      font-size: 0.8rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      border: 1px solid var(--white-line);
+      border-radius: 30px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.045);
+      transition: 0.28s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(216,173,91,0.38);
+    }
+
+    .project-img {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(135deg, rgba(216,173,91,0.2), transparent),
+        radial-gradient(circle at 50% 30%, rgba(255,255,255,0.1), transparent 42%),
+        #0e0e0e;
+      border-bottom: 1px solid var(--white-line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .browser {
+      width: 78%;
+      height: 130px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.42);
+      border: 1px solid rgba(216,173,91,0.28);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+      padding: 16px;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .browser-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.75;
+    }
+
+    .browser-line {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.15);
+      margin-bottom: 12px;
+    }
+
+    .browser-line.small { width: 62%; }
+    .browser-line.medium { width: 82%; }
+
+    .project-content {
+      padding: 24px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      color: var(--gold-light);
+      border: 1px solid var(--line);
+      background: rgba(216,173,91,0.08);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      counter-reset: step;
+    }
+
+    .process-card {
+      counter-increment: step;
+      border: 1px solid var(--white-line);
+      border-radius: 28px;
+      padding: 26px;
+      background: rgba(255,255,255,0.04);
+      position: relative;
+    }
+
+    .process-card::before {
+      content: "0" counter(step);
+      display: block;
+      color: var(--gold-light);
+      font-family: "Cinzel", serif;
+      font-size: 2.3rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 30px;
+      align-items: stretch;
+      border: 1px solid var(--white-line);
+      border-radius: 38px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(216,173,91,0.14), transparent 35%),
+        rgba(255,255,255,0.045);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-content {
+      padding: 44px;
+    }
+
+    .contact-content p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 28px;
+      max-width: 620px;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .contact-details a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      padding: 14px 16px;
+      border: 1px solid var(--white-line);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.035);
+      transition: 0.25s ease;
+    }
+
+    .contact-details a:hover {
+      color: var(--gold-light);
+      border-color: rgba(216,173,91,0.35);
+      transform: translateX(4px);
+    }
+
+    form {
+      padding: 44px;
+      background: rgba(0,0,0,0.22);
+      border-left: 1px solid var(--white-line);
+      display: grid;
+      gap: 14px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--white-line);
+      background: rgba(255,255,255,0.055);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-family: inherit;
+      outline: none;
+      transition: 0.25s ease;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(216,173,91,0.55);
+      box-shadow: 0 0 0 4px rgba(216,173,91,0.08);
+    }
+
+    .form-note {
+      color: var(--muted-2);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--white-line);
+      color: var(--muted-2);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      color: var(--gold-light);
+      font-family: "Cinzel", serif;
+      letter-spacing: 0.18em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .split,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: 500px;
+      }
+
+      .services-grid,
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      form {
+        border-left: 0;
+        border-top: 1px solid var(--white-line);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        border-radius: 24px;
+        align-items: flex-start;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(100% + 10px);
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px;
+        border-radius: 24px;
+        background: rgba(7,7,7,0.94);
+        border: 1px solid var(--white-line);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 15px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 135px;
+      }
+
+      .stats,
+      .services-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-content,
+      form,
+      .about-panel {
+        padding: 28px;
+      }
+
+      .atelier {
+        letter-spacing: 0.35em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="#home" class="brand" aria-label="MB Code Atelier home">
+      <span class="brand-mark">MB</span>
+      <span>MB Code Atelier</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <a class="nav-cta" href="#contact">Start Project</a>
+  </nav>
+
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <section class="reveal">
+        <div class="eyebrow">Frontend Developer</div>
+        <h1><span class="gold-text">MB Code</span><br>Atelier</h1>
+        <p>
+          I craft premium, modern, and high-performing web experiences for brands that want to look professional online. Clean design, responsive layouts, smooth interactions, and code built to feel fast on every device.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">View My Work</a>
+          <a class="btn btn-secondary" href="#contact">Get a Website</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Responsive</span>
+          </div>
+          <div class="stat">
+            <strong>Fast</strong>
+            <span>Optimized Code</span>
+          </div>
+          <div class="stat">
+            <strong>Pro</strong>
+            <span>Luxury Design</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="hero-card reveal" aria-label="MB Code Atelier logo showcase">
+        <div class="logo-showcase">
+          <div class="logo-large gold-text">MB</div>
+          <div class="atelier">Code Atelier</div>
+          <div class="showcase-line"></div>
+          <div class="showcase-role">Frontend Developer</div>
+          <div class="showcase-sub">Crafting Modern & Premium<br>Web Experiences</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-label">What I Build</div>
+        <h2>Websites that make your brand look serious.</h2>
+        <p>
+          MB Code Atelier focuses on elegant frontend development for businesses, personal brands, cafés, shops, agencies, and service providers that need a strong online presence.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <div class="service-icon">▣</div>
+          <h3>Business Websites</h3>
+          <p>Professional websites with clear sections, strong branding, service pages, and contact-focused layouts.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">◫</div>
+          <h3>Responsive Design</h3>
+          <p>Pixel-clean layouts that look smooth on phones, tablets, laptops, and large desktop screens.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">&lt;/&gt;</div>
+          <h3>Clean Code</h3>
+          <p>Organized HTML, CSS, and JavaScript that is easy to edit, expand, and publish online.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">⚡</div>
+          <h3>Fast & Optimized</h3>
+          <p>Lightweight pages, smooth animations, and performance-focused structure for a better user experience.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container split">
+      <div class="about-panel reveal">
+        <div class="mini-logo gold-text">MB</div>
+        <div class="section-label">About The Atelier</div>
+        <h2>Design taste with developer precision.</h2>
+        <p style="color: var(--muted); line-height: 1.8;">
+          The idea behind MB Code Atelier is simple: every website should feel custom, premium, and easy to use. I combine visual design with frontend development to create pages that clients can proudly share.
+        </p>
+      </div>
+
+      <div class="reveal">
+        <div class="about-list">
+          <div class="about-item">
+            <span class="check">✓</span>
+            <span><strong>Modern visual identity.</strong> Dark luxury styling, gold details, clean spacing, and a professional first impression.</span>
+          </div>
+          <div class="about-item">
+            <span class="check">✓</span>
+            <span><strong>Client-focused structure.</strong> Clear messages, strong calls-to-action, and sections that guide visitors naturally.</span>
+          </div>
+          <div class="about-item">
+            <span class="check">✓</span>
+            <span><strong>Ready for real projects.</strong> Built with practical sections like services, portfolio, process, and contact.</span>
+          </div>
+          <div class="about-item">
+            <span class="check">✓</span>
+            <span><strong>Easy to publish.</strong> Works well for GitHub Pages, hosting platforms, and custom domains.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-label">Selected Work</div>
+        <h2>Premium website concepts for real businesses.</h2>
+        <p>
+          Use this portfolio section to show your finished websites. Replace the examples below with your real projects when you finish them.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-img">
+            <div class="browser">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-line medium"></div>
+              <div class="browser-line small"></div>
+              <div class="browser-line"></div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3>Luxury Café Menu Website</h3>
+            <p>A premium digital menu style website with elegant typography, sections, pricing, and mobile-first layout.</p>
+            <div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-img">
+            <div class="browser">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-line"></div>
+              <div class="browser-line medium"></div>
+              <div class="browser-line small"></div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3>Accounting Firm Website</h3>
+            <p>A clean professional service website for a firm, focused on trust, clarity, and strong contact conversion.</p>
+            <div class="tag-row"><span class="tag">Responsive</span><span class="tag">Business</span><span class="tag">SEO</span></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-img">
+            <div class="browser">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-line small"></div>
+              <div class="browser-line"></div>
+              <div class="browser-line medium"></div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3>Fashion Brand Landing Page</h3>
+            <p>A stylish landing page made for a fashion brand with product-focused sections and direct contact buttons.</p>
+            <div class="tag-row"><span class="tag">Landing</span><span class="tag">Branding</span><span class="tag">Mobile</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-label">How I Work</div>
+        <h2>A simple process from idea to live website.</h2>
+        <p>
+          The goal is to make the client experience clear: understand the business, design the page, build it properly, then prepare it for launch.
+        </p>
+      </div>
+
+      <div class="process-grid">
+        <article class="process-card reveal">
+          <h3>Discover</h3>
+          <p>We define the goal, target customers, sections, colors, content, and the feeling the website should give.</p>
+        </article>
+        <article class="process-card reveal">
+          <h3>Design</h3>
+          <p>I create the visual direction with spacing, typography, hierarchy, and a professional brand feel.</p>
+        </article>
+        <article class="process-card reveal">
+          <h3>Develop</h3>
+          <p>The website is coded with responsive structure, clean components, and smooth user interactions.</p>
+        </article>
+        <article class="process-card reveal">
+          <h3>Launch</h3>
+          <p>The final files are prepared for hosting, domain connection, QR code use, and future updates.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-box reveal">
+        <div class="contact-content">
+          <div class="section-label">Start A Project</div>
+          <h2>Need a modern website?</h2>
+          <p>
+            Tell me what type of website you need and I will help turn it into a clean, premium, and responsive web experience.
+          </p>
+          <a class="btn btn-primary" href="mailto:hello@mbcodeatelier.com">Email Me</a>
+
+          <div class="contact-details">
+            <a href="mailto:hello@mbcodeatelier.com">✉ mbatelier10@gmail.com</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener">◎ mbcodeatelier</a>
+            <a href="tel:+38970000000">☎ +389 70 360 655</a>
+          </div>
+        </div>
+
+        <form action="https://formspree.io/f/mpqkewap" method="POST">
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+          <input type="text" name="project" placeholder="Project type">
+          <textarea name="message" placeholder="Tell me about your website..."></textarea>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-logo">MB CODE ATELIER</div>
+      <div>© <span id="year"></span> MB Code Atelier. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      menuBtn.textContent = navLinks.classList.contains('active') ? '×' : '☰';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
